@@ -9,7 +9,7 @@ import './styles.css';
 const Skills = () => {
     return (
         <section id="skills" className="skills">
-            <PageHeader headerText="My Skills" icon={<AiOutlineCode size={40} />} />
+            <PageHeader headerText="My Skills" icon={<AiOutlineCode size={32} />} />
             <div className="skills_content_wrapper">
                 {skillsData.map((item, i) => (
                     <div key={i} className="skills_content_wrapper_list">
@@ -36,13 +36,17 @@ const Skills = () => {
                                     iterationCount={1}
                                 >
                                     <div className="progressbar-wrapper">
-                                        <p>{skillsItem.skillNAme}</p>
+                                        <div className="progressbar-wrapper_label">
+                                            <p>{skillsItem.skillNAme}</p>
+                                            <span>{skillsItem.percentage}%</span>
+                                        </div>
                                         <Line
                                             percent={skillsItem.percentage}
-                                            strokeWidth="2"
+                                            strokeWidth="4"
                                             strokeColor="var(--yellow-theme-main-color)"
-                                            trailWidth="2"
-                                            strokeLinecap="square"
+                                            trailWidth="4"
+                                            trailColor="rgba(255,255,255,0.08)"
+                                            strokeLinecap="round"
                                         />
                                     </div>
                                 </AnimateKeyframes>

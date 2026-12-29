@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { FaBars } from 'react-icons/fa';
-import { Link, useLocation } from 'react-router-dom';
+import { FaBars, FaGithub } from 'react-icons/fa';
+import { NavLink, useLocation } from 'react-router-dom';
 import { HiX } from 'react-icons/hi';
 import './styles.css';
 
@@ -14,22 +14,6 @@ const data = [
 ];
 
 const Navbar = () => {
-    const styles = {
-        logoContainer: {
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px',
-            color: '#333',
-            fontFamily: 'Arial, sans-serif',
-            fontSize: '1.8em',
-            fontWeight: '600',
-            textTransform: 'uppercase',
-        },
-        icon: {
-            fontSize: '2em',
-            color: '#61dafb', // A color inspired by React's logo or your branding color
-        },
-    };
     const [toggleIcon, setToggleIcon] = useState(false);
     const location = useLocation(); // To track location changes
 
@@ -51,27 +35,37 @@ const Navbar = () => {
     return (
         <div className="navbar">
             <div className="navbar_container">
-                <Link to={'/'} className="navbar_container_logo">
-                    <div style={styles.logoContainer}>
-                        <span style={styles.icon}>{"<>"}</span>
-                        <span></span> {/* Replace 'YN' with your initials */}
-                    </div>
-                </Link>
+                <NavLink to={'/'} className="navbar_container_logo">
+                    <span className="navbar_container_logo_icon">{"<>"}</span>
+                    <span className="navbar_container_logo_text">Sachin<span>.dev</span></span>
+                </NavLink>
                 <ul className={`navbar_container_menu ${toggleIcon ? 'active' : ''}`}>
                     {data.map((item, key) => (
                         <li key={key} className="navbar_container_menu_item">
-                            <Link 
-                                className="navbar_container_menu_item_links" 
-                                to={item.to} 
+                            <NavLink
+                                className={({ isActive }) =>
+                                    `navbar_container_menu_item_links ${isActive ? 'is-active' : ''}`
+                                }
+                                to={item.to}
                                 onClick={closeMenu}  // Close the menu when a link is clicked
                             >
                                 {item.label}
-                            </Link>
+                            </NavLink>
                         </li>
                     ))}
+                    <li className="navbar_container_menu_item navbar_container_menu_item-social">
+                        <a
+                            href="https://github.com/Sachink34566"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="GitHub profile"
+                        >
+                            <FaGithub size={20} />
+                        </a>
+                    </li>
                 </ul>
                 <div className="nav-icon" onClick={handleToggleIcon}>
-                    {toggleIcon ? <HiX size={30} /> : <FaBars size={30} />}
+                    {toggleIcon ? <HiX size={28} /> : <FaBars size={24} />}
                 </div>
             </div>
         </div>

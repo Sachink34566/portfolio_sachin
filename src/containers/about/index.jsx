@@ -1,8 +1,8 @@
 import React from "react";
 import PageHeader from "../../components/pageheader";
 import { BsInfoCircleFill } from "react-icons/bs";
-import { FaDev, FaDatabase } from "react-icons/fa";
-import { DiAndroid, DiApple } from "react-icons/di";
+import { FaDatabase, FaAws } from "react-icons/fa";
+import { SiDotnet, SiAngular } from "react-icons/si";
 import { Animate } from "react-simple-animate";
 import "./styles.css";
 const personalDetails=[
@@ -11,8 +11,8 @@ const personalDetails=[
     value:"Sachin Kumar",
   },
   {
-    label:"Age:",
-    value:"25"
+    label:"Experience:",
+    value:"2+ Years"
   },
   {
     label: "Address",
@@ -28,15 +28,38 @@ const personalDetails=[
   }
 ];
 
-const jobSummary = 
-"Full Stack Developer with hands-on experience in building scalable web and mobile applications using Angular, React, .NET Core, ADO.NET, SQL Server, and PostgreSQL. Skilled in developing responsive UIs, designing RESTful APIs, implementing microservices, and integrating third-party services. Strong understanding of both front-end and back-end architecture with expertise in Angular 18, TypeScript, JavaScript, HTML, CSS/SCSS, and mobile development using Capacitor and Cordova. Experienced in document management systems, statement configuration modules, authentication flows, and performance optimization. Adept at collaborating with stakeholders, analyzing requirements, and delivering high-quality, user-focused solutions across web and mobile platforms.";
+const jobSummary =
+"Full Stack .NET Developer with 2+ years of experience in enterprise microservices using .NET 6/.NET 10, ASP.NET Core, Angular 18 and PostgreSQL. Hands-on with AWS, Docker and Jenkins CI/CD across DEV, UAT and production.";
+
+const services = [
+  {
+    icon: <SiDotnet size={34} />,
+    title: "Backend & Microservices",
+    description: "ASP.NET Core Web APIs, Ocelot API Gateway and RabbitMQ-driven microservices."
+  },
+  {
+    icon: <SiAngular size={34} />,
+    title: "Angular Frontend",
+    description: "Responsive SPA dashboards and screens built with Angular 18 and TypeScript."
+  },
+  {
+    icon: <FaAws size={34} />,
+    title: "Cloud & DevOps",
+    description: "AWS (EC2, S3, Secrets Manager, CloudWatch), Docker and Jenkins CI/CD pipelines."
+  },
+  {
+    icon: <FaDatabase size={34} />,
+    title: "Databases",
+    description: "Schema design and queries with PostgreSQL and SQL Server."
+  }
+];
 
 const About = () => {
   const isMobile = window.innerWidth < 768;
 
   return (
     <section id="about" className="about">
-      <PageHeader headerText="About Me" icon={<BsInfoCircleFill size={40} />} />
+      <PageHeader headerText="About Me" icon={<BsInfoCircleFill size={32} />} />
 
       <div className="about_content">
 
@@ -51,8 +74,10 @@ const About = () => {
             start={{ transform: `translateX(${isMobile ? "-200px" : "-900px"})` }}
             end={{ transform: "translateX(0px)" }}
           >
-            <h3>Full Stack Developer</h3>
-            <p>{jobSummary}</p>
+            <div className="about_card">
+              <h3>Full Stack .NET Developer</h3>
+              <p>{jobSummary}</p>
+            </div>
           </Animate>
 
           {/* Second Animation */}
@@ -63,15 +88,17 @@ const About = () => {
             start={{ transform: `translateX(${isMobile ? "200px" : "1500px"})` }}
             end={{ transform: "translateX(0px)" }}
           >
-            <h3 className="personInformation">Personal Information</h3>
-            <ul>
-              {personalDetails.map((item, i) => (
-                <li key={i}>
-                  <span className="title">{item.label}</span>
-                  <span className="value">{item.value}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="about_card">
+              <h3 className="personInformation">Personal Information</h3>
+              <ul>
+                {personalDetails.map((item, i) => (
+                  <li key={i}>
+                    <span className="title">{item.label}</span>
+                    <span className="value">{item.value}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Animate>
 
         </div>
@@ -86,10 +113,13 @@ const About = () => {
             end={{ transform: "translateX(0px)" }}
           >
             <div className="about_servicewrapper_inner">
-              <div><FaDev size={60} color="var(--yellow-theme-main-color)" /></div>
-              <div><DiAndroid size={60} color="var(--yellow-theme-main-color)" /></div>
-              <div><FaDatabase size={60} color="var(--yellow-theme-main-color)" /></div>
-              <div><DiApple size={60} color="var(--yellow-theme-main-color)" /></div>
+              {services.map((service, i) => (
+                <div className="about_service_card" key={i}>
+                  <div className="about_service_card_icon">{service.icon}</div>
+                  <h4>{service.title}</h4>
+                  <p>{service.description}</p>
+                </div>
+              ))}
             </div>
           </Animate>
         </div>

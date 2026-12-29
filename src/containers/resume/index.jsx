@@ -9,7 +9,7 @@ import {MdWork} from 'react-icons/md'
 const Resume=()=>{
     return(
         <section id="resume" className="resume">
-        <PageHeader headerText="Resume" icon={<AiOutlineLaptop  size={40} />} />
+        <PageHeader headerText="Resume" icon={<AiOutlineLaptop size={32} />} />
         <div className="timeline">
           <div className="timeline_experience">
             <h3 className="timeline_experience_header">Experience</h3>
@@ -23,15 +23,21 @@ const Resume=()=>{
                   key={i}
                   className="timeline_experience_header_element"
                   contentStyle={{
-                    background:'none',
+                    background:'rgba(255, 255, 255, 0.045)',
                     color: 'var(--yellow-theme-sub-text-color)',
-                    border:'1.5px solid var(--yellow-theme-main-color)'
+                    border:'1px solid rgba(255, 255, 255, 0.1)',
+                    borderRadius: '14px',
+                    boxShadow: 'none'
+                  }}
+                  contentArrowStyle={{
+                    borderRight: '7px solid rgba(255, 255, 255, 0.1)'
                   }}
                   date={item.date}
                   icon={<MdWork/>}
                   iconStyle={{
-                    background:'#181818',
-                    color:'var(--yellow-theme-main-color)'
+                    background:'#121726',
+                    color:'var(--yellow-theme-main-color)',
+                    boxShadow: '0 0 0 4px rgba(139, 123, 255, 0.2)'
                   }}>
                     <div className="verticle-timeline_element-title-wrapper">
                       <h3>
@@ -40,7 +46,7 @@ const Resume=()=>{
                       <h4>
                         {item.subTitle}
                       </h4>
-                     
+
                     </div>
                     <p>{item.description}</p>
                     </VerticalTimelineElement>
@@ -61,15 +67,21 @@ const Resume=()=>{
                   key={i}
                   className="timeline_education_header_element"
                   contentStyle={{
-                    background:'none',
+                    background:'rgba(255, 255, 255, 0.045)',
                     color: 'var(--yellow-theme-sub-text-color)',
-                    border:'1.5px solid var(--yellow-theme-main-color)'
+                    border:'1px solid rgba(255, 255, 255, 0.1)',
+                    borderRadius: '14px',
+                    boxShadow: 'none'
+                  }}
+                  contentArrowStyle={{
+                    borderRight: '7px solid rgba(255, 255, 255, 0.1)'
                   }}
                   date={item.date}
                   icon={<MdWork/>}
                   iconStyle={{
-                    background:'#181818',
-                    color:'var(--yellow-theme-main-color)'
+                    background:'#121726',
+                    color:'var(--yellow-theme-main-color)',
+                    boxShadow: '0 0 0 4px rgba(139, 123, 255, 0.2)'
                   }}>
                     <div className="verticle-timeline_element-title-wrapper">
                       <h3>

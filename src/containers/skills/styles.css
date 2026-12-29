@@ -1,41 +1,37 @@
 .skills {
     .skills_content_wrapper {
         display: flex;
-        padding: 20px;
+        padding: 10px 24px 40px;
         gap: 20px;
-        
+        flex-wrap: wrap;
+
         .skills_content_wrapper_list {
             flex: 1;
+            min-width: 240px;
             display: flex;
             flex-direction: column;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: all 0.3s ease;
+
+            &:hover {
+                border-color: var(--accent-color);
+            }
 
             .skills_content_wrapper_category {
                 display: inline-block;
-                color: var(--yellow-theme-main-color);
-                font-size: 22px;
-                font-weight: 400;
-                line-height: 1rem;
+                color: #f1f5f9;
+                font-size: 18px;
+                font-weight: 600;
+                line-height: 1.2;
                 letter-spacing: 0.5px;
                 position: relative;
                 text-transform: uppercase;
-                padding: 5px 10px;
-                border-bottom: 2px solid var(--yellow-theme-main-color);
-
-                &::before, &::after {
-                    position: absolute;
-                    content: '';
-                    width: 2px;
-                    height: 5px;
-                    background-color: var(--yellow-theme-main-color);
-                    bottom: -1px;
-                }
-
-                &::before {
-                    left: 0;
-                }
-                &::after {
-                    right: 0;
-                }
+                padding: 0 0 12px;
+                margin-bottom: 8px;
+                border-bottom: 2px solid var(--border-color);
             }
 
             div {
@@ -43,14 +39,26 @@
             }
 
             .progressbar-wrapper {
-                padding: 50px 0 0;
+                padding: 24px 0 0;
+
+                .progressbar-wrapper_label {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    margin: 0 0 10px;
+                }
 
                 p {
-                    font-size: 1.6rem;
-                    margin: 0 0 10px;
+                    font-size: 1.4rem;
+                    margin: 0;
                     font-weight: 500;
-                    text-transform: uppercase;
-                    color: var(--yellow-theme-main-color);
+                    color: var(--yellow-theme-sub-text-color);
+                }
+
+                span {
+                    font-size: 1.3rem;
+                    font-weight: 600;
+                    color: var(--accent-color-2);
                 }
             }
         }
@@ -58,24 +66,25 @@
 
 
 
-    
+
     @media (max-width: 1024px) {
         .skills_content_wrapper {
-            padding: 15px;
-            gap: 15px;
+            padding: 10px 16px 32px;
+            gap: 16px;
         }
 
         .skills_content_wrapper_list {
+            padding: 20px;
+
             .skills_content_wrapper_category {
-                font-size: 20px;
-                padding: 4px 8px;
+                font-size: 16px;
             }
 
             .progressbar-wrapper {
-                padding-top: 40px;
+                padding-top: 20px;
 
                 p {
-                    font-size: 1.4rem;
+                    font-size: 1.3rem;
                 }
             }
         }
@@ -84,47 +93,22 @@
     @media (max-width: 768px) {
         .skills_content_wrapper {
             flex-direction: column;
-            padding: 10px;
-            gap: 10px;
+            padding: 10px 16px 24px;
+            gap: 14px;
         }
-    
-        .skills_content_wrapper_list {
-            .skills_content_wrapper_category {
-                font-size: 18px;
-            }
-    
-            .progressbar-wrapper {
-                padding-top: 30px;
-    
-                p {
-                    font-size: 1.2rem;
-                }
-            }
-        }
-    }
-    
-    @media (max-width: 480px) {
-        .skills_content_wrapper {
-            flex-direction: column;
-            padding: 5px;
-            gap: 5px;
-        }
-    
+
         .skills_content_wrapper_list {
             .skills_content_wrapper_category {
                 font-size: 16px;
             }
-    
+
             .progressbar-wrapper {
-                padding-top: 20px;
-    
+                padding-top: 18px;
+
                 p {
-                    font-size: 1rem;
+                    font-size: 1.3rem;
                 }
             }
         }
     }
 }
-    
-    
-
